@@ -24,6 +24,7 @@ from .constant_acc import TwoPointInterpolation as TwoPointInterpolationAcc
 from .constant_acc import TwoAngleInterpolation
 from .constant_acc import normalize_angle
 from .constant_acc import p_integ, v_integ
+from .batch import TrajectoryBatch
 
 # Constant jerk interpolation
 from .constant_jerk import TwoPointInterpolation as TwoPointInterpolationJerk
@@ -36,6 +37,7 @@ __all__ = [
     "TwoPointInterpolation",  # Default (same as TwoPointInterpolationAcc)
     "TwoPointInterpolationAcc",
     "TwoAngleInterpolation",
+    "TrajectoryBatch",
     "normalize_angle",
     "p_integ",
     "v_integ",

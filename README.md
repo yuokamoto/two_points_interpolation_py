@@ -68,6 +68,25 @@ total_time = interp.calc_trajectory()
 pos, vel, acc = interp.get_point(t=5.0)
 ```
 
+### Batched Evaluation
+
+Evaluate many solved trajectories together in NumPy without looping in Python:
+
+```python
+from two_point_interpolation import TwoPointInterpolation, TrajectoryBatch
+
+trajs = []
+for pe in [10.0, 25.0, 50.0]:
+    tr = TwoPointInterpolation()
+    tr.init(p0=0.0, pe=pe, acc_max=2.0, vmax=10.0, dec_max=4.0)
+    tr.calc_trajectory()
+    trajs.append(tr)
+
+batch = TrajectoryBatch(trajs)
+pos, vel, acc = batch.get_points(t=2.5)   # scalar or (N,) array -> three (N,) arrays
+batch.update(0, trajs[0])                 # replace row 0 after a goal changes
+```
+
 ### Constant Jerk
 
 ```python
@@ -122,6 +141,7 @@ For comprehensive testing information, debugging guides, and visualization usage
 two_points_interpolation_py/
 ├── two_point_interpolation/              # Main package
 │   ├── __init__.py                       # Package exports
+│   ├── batch.py                          # Vectorized NumPy batch evaluator
 │   ├── constant_acc.py                   # Acceleration-based planning (enhanced)
 │   └── constant_jerk.py                  # Jerk-based planning (TODO: needs review)
 ├── examples/                             # Example scripts
